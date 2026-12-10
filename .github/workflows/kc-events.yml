@@ -1,0 +1,53 @@
+# Refreshes the KC events data daily and publishes the repo to GitHub Pages.
+name: KC events refresh and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 11 * * *' # 5 or 6 am in Kansas City
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch events
+        id: fetch
+        continue-on-error: true # a failed fetch keeps yesterday's data live
+        run: node tools/kc-events/fetch.mjs
+        env:
+          TICKETMASTER_KEY: ${{ secrets.TICKETMASTER_KEY }}
+          SEATGEEK_CLIENT_ID: ${{ secrets.SEATGEEK_CLIENT_ID }}
+
+      - name: Save new data
+        if: steps.fetch.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/kc-events/events.json
+          git diff --cached --quiet || { git commit -m "Refresh KC events data"; git push; }
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
