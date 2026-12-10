@@ -44,6 +44,10 @@ jobs:
           git add tools/kc-events/events.json
           git diff --cached --quiet || { git commit -m "Refresh KC events data"; git push; }
 
+      # Pages lets browsers cache files for 10 minutes; versioned module URLs stop a new page loading an old cached module.
+      - name: Version module imports
+        run: sed -i "s/\.mjs'/.mjs?v=${GITHUB_SHA::7}'/g" tools/kc-events/*.html
+
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
