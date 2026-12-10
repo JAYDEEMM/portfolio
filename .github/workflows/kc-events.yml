@@ -25,6 +25,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # re-runs start from the latest data, so the push below never conflicts
       - uses: actions/setup-node@v4
         with:
           node-version: 22
