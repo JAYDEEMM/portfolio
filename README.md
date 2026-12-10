@@ -6,7 +6,7 @@ Small tools I've built. Each one has its own folder with the code and a README c
 
 | Tool | What it does | Built with | Status |
 |------|--------------|------------|--------|
-| [KC Live Map](tools/kc-events/) | Every Kansas City concert and sporting event through 2027 on an interactive map, plus a 3D view with a timeline and same-day overlap detection. [2D](https://jaydeemm.github.io/portfolio/tools/kc-events/) · [3D](https://jaydeemm.github.io/portfolio/tools/kc-events/3d.html) | JavaScript, Leaflet, MapLibre, deck.gl, MLB/ESPN/Ticketmaster/SeatGeek data, GitHub Actions | Live with sports; concerts waiting on API keys |
+| [KC Live Map](tools/kc-events/) | Every Kansas City concert and sporting event through 2027 on an interactive map, plus a 3D view with a timeline and same-day overlap detection. [2D](https://jaydeemm.github.io/portfolio/tools/kc-events/) · [3D](https://jaydeemm.github.io/portfolio/tools/kc-events/3d.html) | JavaScript, Leaflet, MapLibre, deck.gl, MLB/ESPN/Visit KC/venue feeds, Ticketmaster + SeatGeek when keyed, GitHub Actions | Live: sports plus about 200 concerts; arena shows waiting on Ticketmaster |
 
 ## Adding a tool
 
